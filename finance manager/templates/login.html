@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Login</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      background: url("{{ url_for('static', filename='login.jpg') }}") no-repeat center center fixed;
+      background-size: cover;
+      display: flex;
+      align-items: stretch;
+    }
+
+    /* Dark overlay on left side */
+    .overlay {
+      flex: 1;
+      background-color: rgba(0, 0, 0, 0.7);
+    }
+
+    /* Right-side login panel */
+    .login-popup {
+      width: 400px;
+      background: linear-gradient(to bottom right, #7d797497, #9e9494);
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      animation: slideIn 0.8s ease-out;
+      box-shadow: -4px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(100%);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    h2 {
+      color: white;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    label {
+      color: #fff;
+      display: block;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 18px;
+      border: none;
+      border-radius: 8px;
+    }
+
+    .toggle-password {
+      color: #fff;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .toggle-password input {
+      margin-right: 5px;
+    }
+
+    button {
+      background-color: #28a745;
+      color: white;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    button:hover {
+      background-color: #218838;
+    }
+
+    .register-link {
+      margin-top: 15px;
+      font-size: 0.95rem;
+      color: #eee;
+      text-align: center;
+    }
+
+    .register-link a {
+      color: #e0e0e0;
+      text-decoration: none;
+    }
+
+    .register-link a:hover {
+      text-decoration: underline;
+    }
+
+    .error {
+      color: #ffb3b3;
+      text-align: center;
+      margin-bottom: 10px;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+      }
+
+      .overlay {
+        display: none;
+      }
+
+      .login-popup {
+        width: 100%;
+        height: 100vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="overlay"></div>
+
+  <div class="login-popup">
+    <h2>Login</h2>
+    {% with messages = get_flashed_messages() %}
+    {% if messages %}
+    <div class="error">
+      {% for msg in messages %}
+      {{ msg }}
+      {% endfor %}
+    </div>
+    {% endif %}
+    {% endwith %}
+    <form method="POST">
+      <label>Username</label>
+      <input type="text" name="username" required>
+
+      <label>Password</label>
+      <input type="password" name="password" id="password" required>
+
+      <div class="toggle-password">
+        <input type="checkbox" onclick="togglePassword()"> Show Password
+      </div>
+
+      <button type="submit">Login</button>
+    </form>
+
+    <div class="register-link">
+      No account? <a href="{{ url_for('register') }}">Register here</a>
+    </div>
+  </div>
+
+  <script>
+    function togglePassword() {
+      const pw = document.getElementById("password");
+      pw.type = pw.type === "password" ? "text" : "password";
+    }
+  </script>
+</body>
+
+</html>
